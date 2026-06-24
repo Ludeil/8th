@@ -1,51 +1,58 @@
 const maze = [
-[0,0,0,0,0,0,0,0,0,0],
-[0,1,1,1,0,1,1,1,1,0],
-[0,1,0,1,0,1,0,0,1,0],
-[0,1,0,1,1,1,1,0,1,0],
-[0,1,0,0,0,0,1,0,1,0],
-[0,1,1,1,1,0,1,0,1,0],
-[0,0,0,0,1,0,1,0,1,0],
-[0,1,1,1,1,1,1,0,1,0],
-[0,1,0,0,0,0,1,1,1,0],
-[0,0,0,0,0,0,0,0,0,0]
+[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[0,1,1,1,0,1,1,1,1,1,0,1,1,1,0],
+[0,1,0,1,0,1,0,0,0,1,0,1,0,1,0],
+[0,1,0,1,1,1,0,1,0,1,1,1,0,1,0],
+[0,1,0,0,0,1,0,1,0,0,0,1,0,1,0],
+[0,1,1,1,0,1,1,1,1,1,0,1,0,1,0],
+[0,0,0,1,0,0,0,0,0,1,0,1,0,1,0],
+[0,1,1,1,1,1,1,1,0,1,0,1,1,1,0],
+[0,1,0,0,0,0,0,1,0,1,0,0,0,1,0],
+[0,1,0,1,1,1,0,1,0,1,1,1,0,1,0],
+[0,1,0,1,0,1,0,1,0,0,0,1,0,1,0],
+[0,1,1,1,0,1,1,1,1,1,0,1,1,1,0],
+[0,1,0,0,0,0,0,0,0,1,0,0,0,1,0],
+[0,1,1,1,1,1,1,1,0,1,1,1,1,1,0],
+[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 ];
 
 const mazeDiv = document.getElementById("maze");
 
 let player = {
-    row:1,
-    col:1
+    row: 1,
+    col: 1
 };
 
 const goal = {
-    row:8,
-    col:8
+    row: 13,
+    col: 13
 };
 
-function drawMaze(){
+let moves = 0;
 
-    mazeDiv.innerHTML="";
+function drawMaze() {
 
-    for(let r=0;r<maze.length;r++){
+    mazeDiv.innerHTML = "";
 
-        for(let c=0;c<maze[r].length;c++){
+    for (let r = 0; r < maze.length; r++) {
 
-            const cell=document.createElement("div");
+        for (let c = 0; c < maze[r].length; c++) {
+
+            const cell = document.createElement("div");
             cell.classList.add("cell");
 
-            if(maze[r][c]===0){
+            if (maze[r][c] === 0) {
                 cell.classList.add("wall");
-            }else{
+            } else {
                 cell.classList.add("path");
             }
 
-            if(r===player.row && c===player.col){
-                cell.textContent="❤️";
+            if (r === player.row && c === player.col) {
+                cell.textContent = "💙";
             }
 
-            if(r===goal.row && c===goal.col){
-                cell.textContent="💖";
+            if (r === goal.row && c === goal.col) {
+                cell.textContent = "💓";
             }
 
             mazeDiv.appendChild(cell);
@@ -53,47 +60,79 @@ function drawMaze(){
     }
 }
 
-function movePlayer(dr,dc){
+function movePlayer(dr, dc) {
 
     const newRow = player.row + dr;
     const newCol = player.col + dc;
 
-    if(maze[newRow][newCol]===1){
+    if (
+        newRow >= 0 &&
+        newRow < maze.length &&
+        newCol >= 0 &&
+        newCol < maze[0].length &&
+        maze[newRow][newCol] === 1
+    ) {
 
         player.row = newRow;
         player.col = newCol;
 
-        if(
-            player.row===goal.row &&
-            player.col===goal.col
-        ){
-            document
-            .getElementById("message")
-            .classList.remove("hidden");
+        moves++;
+
+        const movesElement = document.getElementById("moves");
+        if (movesElement) {
+            movesElement.textContent = moves;
+        }
+
+        if (
+            player.row === goal.row &&
+            player.col === goal.col
+        ) {
+
+            const message = document.getElementById("message");
+
+            message.innerHTML = `
+                <h2>Happy Monthsary 💕</h2>
+                <p>
+                    You found your way to my heart in <strong>${moves}</strong> moves.
+                </p>
+                <p>
+                    No matter how complicated the path gets,
+                    you always find your way back to me.
+                </p>
+                <p>
+                    Thank you for every memory, every laugh,
+                    and every moment we've shared together.
+                </p>
+                <p>
+                    I love you, Lovey. 💙
+                </p>
+            `;
+
+            message.classList.remove("hidden");
         }
 
         drawMaze();
     }
 }
 
-document.addEventListener("keydown",(e)=>{
+document.addEventListener("keydown", (e) => {
 
-    switch(e.key){
+    switch (e.key) {
 
         case "ArrowUp":
-            movePlayer(-1,0);
+            movePlayer(-1, 0);
             break;
 
         case "ArrowDown":
-            movePlayer(1,0);
+            movePlayer(1, 0);
             break;
 
         case "ArrowLeft":
-            movePlayer(0,-1);
+            movePlayer(0, -1);
             break;
 
         case "ArrowRight":
-            movePlayer(0,1);
+            movePlayer(0, 1);
             break;
     }
 });
