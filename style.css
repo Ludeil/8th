@@ -6,19 +6,19 @@ body{
 
 #maze{
     display:grid;
-    grid-template-columns:repeat(10,40px);
+    grid-template-columns:repeat(10, min(8vw,40px));
     gap:2px;
     justify-content:center;
     margin-top:20px;
 }
 
 .cell{
-    width:40px;
-    height:40px;
+    width:min(8vw,40px);
+    height:min(8vw,40px);
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:24px;
+    font-size:min(5vw,24px);
 }
 
 .wall{
@@ -35,4 +35,22 @@ body{
 
 #message{
     margin-top:20px;
+}
+
+#controls{
+    margin-top:20px;
+}
+
+#controls button{
+    width:60px;
+    height:60px;
+    font-size:24px;
+    margin:5px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#controls button:active{
+    transform:scale(0.95);
 }
