@@ -2,23 +2,39 @@ body{
     font-family: Arial, sans-serif;
     text-align:center;
     background:#ffe6f0;
+    margin:0;
+    padding:10px;
+    overflow:hidden;
+}
+
+h1{
+    margin:5px 0;
+    font-size:1.8rem;
+}
+
+p{
+    margin:5px 0;
 }
 
 #maze{
     display:grid;
-    grid-template-columns:repeat(10, min(8vw,40px));
-    gap:2px;
+    grid-template-columns:repeat(15, 5.5vw);
+    gap:1px;
     justify-content:center;
-    margin-top:20px;
+    margin:10px auto;
 }
 
 .cell{
-    width:min(8vw,40px);
-    height:min(8vw,40px);
+    width:5.5vw;
+    height:5.5vw;
+    max-width:32px;
+    max-height:32px;
+
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:min(5vw,24px);
+
+    font-size:4vw;
 }
 
 .wall{
@@ -33,19 +49,15 @@ body{
     display:none;
 }
 
-#message{
-    margin-top:20px;
-}
-
 #controls{
-    margin-top:20px;
+    margin-top:10px;
 }
 
 #controls button{
-    width:60px;
-    height:60px;
+    width:55px;
+    height:55px;
     font-size:24px;
-    margin:5px;
+    margin:2px;
     border:none;
     border-radius:12px;
     cursor:pointer;
@@ -53,4 +65,18 @@ body{
 
 #controls button:active{
     transform:scale(0.95);
+}
+
+#message{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:85%;
+    max-width:400px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+    z-index:1000;
 }
